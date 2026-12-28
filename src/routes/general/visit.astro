@@ -1,0 +1,74 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Close from '../../components/Close.astro';
+import Faq from '../../components/Faq.astro';
+import Icon from '../../components/Icon.astro';
+import { generalSite as site } from '../../site.config';
+import { mapLink, telLink } from '../../lib/url';
+import { img } from '../../lib/images';
+
+const notes = [
+  { icon: 'car', title: 'Parking', text: 'Free street parking on Main and Fifth, and a small lot behind the building after 5 PM and on weekends.' },
+  { icon: 'shopping-bag', title: 'Pickup Shelf', text: 'Order-ahead bags wait just inside the door on the left, so you can be in and out in a minute.' },
+  { icon: 'credit-card', title: 'Paying', text: 'Cash, cards, and tap to pay. We also take EBT for groceries on the market shelves.' },
+  { icon: 'wheelchair', title: 'Getting In', text: 'The Fifth Street door is level with the sidewalk, and the aisles are wide enough for a wheelchair or a stroller.' },
+];
+const faq = [
+  { q: 'Is there seating?', a: 'There’s a counter with six stools along the front window, and two benches out front when the weather is good.' },
+  { q: 'Are dogs allowed?', a: 'Service animals are always welcome inside. Other dogs can wait on the bench out front, and there’s a water bowl by the door.' },
+  { q: 'Do you open on holidays?', a: 'We’re open short hours on most holidays and closed on Thanksgiving, Christmas, and New Year’s Day. We post holiday hours on the door and on Instagram a week ahead.' },
+  { q: 'Can I order ahead for a specific time?', a: 'Yes. Tell us when you’re coming and we’ll make it close to that time, so it’s fresh when you get here.' },
+];
+---
+<Base title={`Visit | ${site.titleSuffix}`} description="Square Deal is at 401 Main Street in Lindell, at the corner of Main and Fifth. Hours, directions, parking, and pickup." image={img('street')}>
+  <section class="wrap page-hd">
+    <h1>Visit Square Deal</h1>
+    <p class="lede">Find us on the corner of Main and Fifth, under the striped awnings. Coffee&rsquo;s on at 7 every weekday.</p>
+  </section>
+
+  <div class="wrap"><div class="band wide"><Image src={img('street')} alt="The corner shop at dusk, its green front and striped awnings lit warm from inside, with the double doors open and a stand of fruit on the sidewalk" widths={[768, 1280, 1920, 2048]} sizes="(max-width: 860px) calc(100vw - 40px), (max-width: 1440px) calc(100vw - 80px), 1360px" quality={80} loading="eager" fetchpriority="high" style="--pos:50% 58%" /></div></div>
+
+  <section class="sec">
+    <div class="wrap find">
+      <div>
+        <h2>Address and Directions</h2>
+        <p class="addr-big">{site.address.street}<br>{site.address.city}, {site.address.region} {site.address.postalCode}</p>
+        <p class="corner">{site.corner}, two blocks north of the post office.</p>
+        <div class="ctas"><a class="btn" href={mapLink(site.geo.lat, site.geo.lng)} rel="noopener">Get Directions</a><a class="btn line" href={telLink(site.phone)}>{site.phone}</a></div>
+      </div>
+      <div class="store">
+        <h3>Hours</h3>
+        <dl class="hours">{site.hours.map((h) => <div><dt>{h.days}</dt><dd>{h.hours}</dd></div>)}</dl>
+        <p class="store-note">Breakfast until 11 AM on weekdays and all day on Sunday.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="notes">
+        {notes.map((n) => (
+          <div>
+            <span class="note-i"><Icon name={n.icon} /></span>
+            <h3>{n.title}</h3>
+            <p>{n.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <h2 class="faq-title">Before You Come In</h2>
+      <Faq items={faq} />
+    </div>
+  </section>
+
+  <Close />
+</Base>
+
+<style>
+  .store-note { margin-top: 24px; color: var(--deli-dim); font-size: 16px; }
+</style>

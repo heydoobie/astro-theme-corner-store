@@ -1,0 +1,11 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import PostList from '../../../components/PostList.astro';
+import { generalSite as site } from '../../../site.config';
+
+const posts = (await getCollection('journal', ({ data }) => !data.draft)).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+<Base title={`Journal | ${site.titleSuffix}`} description="Notes from behind the counter at Square Deal, on how we build the sandwiches, where the coffee comes from, and what’s new on the shelves." image={posts[0]?.data.cover}>
+  <PostList title="From Behind the Counter" intro="How we build the sandwiches, where the coffee comes from, what’s in the soup pot, and what’s new on the shelves." base="/journal/" posts={posts} />
+</Base>

@@ -1,0 +1,85 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Close from '../../components/Close.astro';
+import { generalSite as site } from '../../site.config';
+import { href } from '../../lib/url';
+import { img } from '../../lib/images';
+
+const sections = (await getCollection('menu')).sort((a, b) => a.data.order - b.data.order);
+const schema = [
+  {
+    '@type': 'Menu',
+    name: `${site.name} Menu`,
+    hasMenuSection: sections.map((s) => ({
+      '@type': 'MenuSection',
+      name: s.data.name,
+      description: s.data.note,
+      hasMenuItem: s.data.items.map((i) => ({
+        '@type': 'MenuItem',
+        name: i.name,
+        description: i.details,
+        offers: { '@type': 'Offer', price: i.price.replace(/^\$|\s.*$/g, ''), priceCurrency: 'USD' },
+      })),
+    })),
+  },
+];
+---
+<Base title={`Menu | ${site.titleSuffix}`} description="The Square Deal menu, with breakfast until 11, sandwiches made to order, two soups a day, coffee, and bakery from down the street, with prices." image={img('breakfast')} schema={schema}>
+  <section class="wrap page-hd">
+    <h1>The Menu</h1>
+    <p class="lede">Breakfast until 11, sandwiches all day, and coffee from open to close. Everything is made to order at the deli counter, and anything here can be ordered ahead.</p>
+    <div class="ctas"><a class="btn" href={site.orderLink}>Order Ahead</a><a class="btn line" href={href('/order/')}>Catering Trays</a></div>
+  </section>
+
+  <div class="wrap"><div class="band wide"><Image src={img('breakfast')} alt="An egg, bacon, and cheddar sandwich on a toasted roll, half wrapped in white paper, beside a white mug of black coffee on a sunny wood counter" widths={[768, 1280, 1920, 2048]} sizes="(max-width: 860px) calc(100vw - 40px), (max-width: 1440px) calc(100vw - 80px), 1360px" quality={80} loading="eager" fetchpriority="high" style="--pos:50% 55%" /></div></div>
+
+  <nav class="wrap jump" aria-label="Menu sections">
+    <ul class="chips">{sections.map((s) => <li><a href={`#${s.id}`}>{s.data.name}</a></li>)}</ul>
+  </nav>
+
+  {sections.map((s, n) => (
+    <section class:list={['menu-sec', s.data.board ? 'dark band-sec' : 'sec', n === sections.length - 1 && 'last']} id={s.id}>
+      <div class="wrap menu-grid">
+        <div class="menu-hd">
+          <h2>{s.data.name}</h2>
+          <p>{s.data.note}</p>
+        </div>
+        <ul class="items">
+          {s.data.items.map((i) => (
+            <li class="item">
+              <div class="item-top"><h3>{i.name}</h3><span class="price">{i.price}</span></div>
+              {i.tag && <p class="item-tag"><span class="tag">{i.tag}</span></p>}
+              {i.details && <p>{i.details}</p>}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  ))}
+
+  <Close title="Hungry Already?" text="Call it in or order online, and it’ll be wrapped and waiting on the pickup shelf by the door." secondary={{ label: 'Visit the Shop', href: '/visit/' }} />
+</Base>
+
+<style>
+  .jump { padding-top: 56px; }
+  .jump .chips { justify-content: flex-start; }
+  .menu-sec { scroll-margin-top: 24px; }
+  section.menu-sec.sec { padding-top: 96px; padding-bottom: 0; }
+  section.menu-sec.sec.last { padding-bottom: 128px; }
+  .menu-sec.dark { margin-top: 96px; }
+  section.menu-sec.dark + section.menu-sec.sec { padding-top: 112px; }
+  .menu-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 64px; }
+  .menu-hd p { margin-top: 14px; max-width: 20em; color: var(--soft); font-size: 17px; }
+  .dark .menu-hd p { color: var(--deli-dim); }
+  .menu-grid .items { gap: 32px 56px; }
+  @media (max-width: 860px) {
+    .jump { padding-top: 40px; }
+    section.menu-sec.sec { padding-top: 72px; }
+    section.menu-sec.sec.last { padding-bottom: 88px; }
+    .menu-sec.dark { margin-top: 72px; }
+    section.menu-sec.dark + section.menu-sec.sec { padding-top: 80px; }
+    .menu-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  }
+</style>

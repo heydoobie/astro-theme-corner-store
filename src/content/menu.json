@@ -1,0 +1,74 @@
+[
+  {
+    "id": "breakfast",
+    "order": 0,
+    "name": "Breakfast",
+    "note": "Served until 11 AM on weekdays and all day on Sunday.",
+    "items": [
+      { "name": "Egg and Cheese on a Roll", "price": "$5.50", "details": "Two fried eggs and American cheese on a Kaiser roll. Add bacon or sausage for $2." },
+      { "name": "The Fifth Street", "price": "$8.75", "details": "Scrambled eggs, bacon, sharp cheddar, and hot honey on a toasted everything bagel." },
+      { "name": "Breakfast Burrito", "price": "$9.25", "details": "Scrambled eggs, chorizo, crispy potatoes, and salsa verde in a flour tortilla." },
+      { "name": "Lox and Bagel", "price": "$11.00", "details": "Smoked salmon, cream cheese, capers, red onion, and tomato on the bagel of your choice." },
+      { "name": "Steel-Cut Oatmeal", "price": "$5.00", "details": "Brown sugar, raisins, and a splash of cream on the side." },
+      { "name": "Bagel and Butter", "price": "$3.00", "details": "Any bagel, toasted, with butter or cream cheese." }
+    ]
+  },
+  {
+    "id": "sandwiches",
+    "order": 1,
+    "name": "Sandwiches",
+    "note": "Made to order on bread from the bakery down the street. Every sandwich comes with a pickle.",
+    "board": true,
+    "items": [
+      { "name": "Italian Combo", "price": "$12.50", "details": "Salami, capicola, ham, provolone, shredded lettuce, tomato, onion, oil, and vinegar on a seeded hero.", "tag": "Most Ordered" },
+      { "name": "Turkey Club", "price": "$11.75", "details": "Roast turkey, bacon, lettuce, tomato, and mayo on toasted white." },
+      { "name": "Reuben", "price": "$13.25", "details": "Corned beef, Swiss, sauerkraut, and Russian dressing on grilled rye." },
+      { "name": "Chicken Cutlet", "price": "$12.00", "details": "Breaded cutlet, fresh mozzarella, roasted peppers, and basil on a hero." },
+      { "name": "Roast Beef and Cheddar", "price": "$12.75", "details": "Rare roast beef, sharp cheddar, horseradish mayo, and arugula on a soft roll." },
+      { "name": "Tuna Melt", "price": "$10.50", "details": "Our tuna salad and American cheese, griddled on rye." },
+      { "name": "Veggie Hero", "price": "$10.25", "details": "Grilled eggplant and zucchini, fresh mozzarella, pesto, and greens." },
+      { "name": "Egg Salad", "price": "$8.50", "details": "Egg salad with chives and black pepper on white or rye." }
+    ]
+  },
+  {
+    "id": "soups-and-sides",
+    "order": 2,
+    "name": "Soups and Sides",
+    "note": "Two soups a day, made here every morning. Prices are for a cup and a bowl.",
+    "items": [
+      { "name": "Chicken Noodle", "price": "$5.50 / $8.00", "details": "Egg noodles, carrots, celery, and plenty of chicken." },
+      { "name": "Tomato Basil", "price": "$5.00 / $7.50", "details": "Smooth and a little sweet. Ask for a grilled cheese on the side." },
+      { "name": "Potato Salad", "price": "$4.00", "details": "Red potatoes, celery, dill, and a mustard dressing." },
+      { "name": "Macaroni Salad", "price": "$4.00", "details": "The way your aunt made it." },
+      { "name": "Coleslaw", "price": "$3.50", "details": "Crisp cabbage and carrot in a vinegar dressing." },
+      { "name": "Whole Pickle", "price": "$1.50", "details": "Half-sour, from the barrel by the register." }
+    ]
+  },
+  {
+    "id": "coffee-and-tea",
+    "order": 3,
+    "name": "Coffee and Tea",
+    "note": "Michigan-roasted beans, brewed fresh all morning. Oat and whole milk at no charge.",
+    "items": [
+      { "name": "Drip Coffee", "price": "$2.50 / $3.25", "details": "Small and large. Refills are a dollar." },
+      { "name": "Cold Brew", "price": "$4.25", "details": "Steeped overnight, served over ice." },
+      { "name": "Latte", "price": "$4.75", "details": "A double shot with steamed milk." },
+      { "name": "Cappuccino", "price": "$4.50", "details": "A double shot with more foam than milk." },
+      { "name": "Hot Tea", "price": "$2.75", "details": "Black, green, chamomile, or mint." },
+      { "name": "Hot Chocolate", "price": "$3.50", "details": "Made with whole milk and real cocoa." }
+    ]
+  },
+  {
+    "id": "bakery",
+    "order": 4,
+    "name": "Bakery",
+    "note": "Baked down the street and dropped off at 6 every morning, until it runs out.",
+    "items": [
+      { "name": "Bagels", "price": "$1.75", "details": "Plain, sesame, everything, poppy, and cinnamon raisin. A baker’s dozen is $18." },
+      { "name": "Butter Croissant", "price": "$3.50", "details": "Flaky and still a little warm at 7." },
+      { "name": "Blueberry Muffin", "price": "$3.25", "details": "With a crumb top." },
+      { "name": "Black and White Cookie", "price": "$3.00", "details": "Half vanilla, half chocolate, as big as your hand." },
+      { "name": "Coffee Cake", "price": "$3.75", "details": "Sour cream cake with a cinnamon streusel." }
+    ]
+  }
+]

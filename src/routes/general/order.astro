@@ -1,0 +1,104 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Close from '../../components/Close.astro';
+import Faq from '../../components/Faq.astro';
+import { generalSite as site } from '../../site.config';
+import { href } from '../../lib/url';
+import { img } from '../../lib/images';
+
+// The sample ticket beside the order-ahead steps. Change the items to dishes from your own menu.
+const ticket = {
+  head: 'Order 214 for Dana',
+  ready: 'Ready at 12:15',
+  rows: [
+    { name: 'Italian Combo', note: 'Hot peppers', price: '$12.50' },
+    { name: 'Chicken Noodle, cup', note: '', price: '$5.50' },
+    { name: 'Cold Brew', note: 'Oat milk', price: '$4.25' },
+  ],
+  total: '$22.25',
+};
+const trays = [
+  { name: 'Sandwich Tray', serves: 'Serves 10 to 12', price: '$140', text: 'Five kinds of our sandwiches, cut in thirds and stacked on a big round tray, with pickles and peppers in the middle.' },
+  { name: 'Breakfast Box', serves: 'Serves 10', price: '$95', text: 'A dozen bagels with cream cheese and butter, a tray of muffins and croissants, and a box of house coffee with cups.' },
+  { name: 'Salads and Sides', serves: 'Serves 10 to 12', price: '$60', text: 'Potato salad, macaroni salad, and coleslaw in big bowls, with a bag of kettle chips for the table.' },
+];
+const faq = [
+  { q: 'How far ahead should I order?', a: 'For a regular order, ten minutes is usually plenty. At lunch on weekdays, give us twenty. For catering, we ask for 24 hours, or 48 hours for more than 30 people.' },
+  { q: 'Can I pay ahead?', a: 'Yes. Pay online when you order, or pay at the register when you pick up. We take cash, cards, and tap to pay.' },
+  { q: 'Where do I pick up?', a: 'Every order goes on the pickup shelf just inside the door on the left, in a bag with your name on it. Catering trays wait behind the deli counter, so just ask.' },
+  { q: 'Do you deliver catering?', a: 'Yes, within three miles of the shop for orders over $150. Tell us the address and the time when you order, and we’ll bring it in and set it up.' },
+  { q: 'Can you handle allergies?', a: 'We can make most sandwiches without cheese, gluten-free bread is available, and we’ll label every sandwich on a tray. Our kitchen handles wheat, dairy, eggs, and nuts, so we can’t promise anything is allergen-free.' },
+];
+---
+<Base title={`Order Ahead and Catering | ${site.titleSuffix}`} description="Order ahead for pickup at Square Deal, or get sandwich trays, breakfast boxes, and sides for the office, the team, or the family." image={img('platter')}>
+  <section class="wrap page-hd">
+    <h1>Order Ahead and Catering</h1>
+    <p class="lede">Skip the line on a busy morning, or feed the whole office at noon. Call, order online, or send us a note about catering, and we&rsquo;ll take it from there.</p>
+    <div class="ctas"><a class="btn" href={site.orderLink}>Order Ahead</a><a class="btn line" href={site.cateringLink}>Ask About Catering</a></div>
+  </section>
+
+  <section class="sec" style="padding-top:24px">
+    <div class="wrap split ahead">
+      <div>
+        <h2>How Order Ahead Works</h2>
+        <ol class="steps">
+          <li><span class="n">01</span><div><b>Call or Order Online</b><span>Any time we&rsquo;re open. Tell us your name and when you&rsquo;re coming.</span></div></li>
+          <li><span class="n">02</span><div><b>We Make It Fresh</b><span>Your order goes up on the ticket rail and gets made when it&rsquo;s close to your pickup time, not before.</span></div></li>
+          <li><span class="n">03</span><div><b>Grab It by the Door</b><span>Your bag waits on the pickup shelf, just inside on the left, with your name on it.</span></div></li>
+        </ol>
+      </div>
+      <div class="slip" aria-label="A sample order ticket">
+        <p class="slip-hd">{ticket.head}</p>
+        <h3>{ticket.ready}</h3>
+        <ul class="rows">
+          {ticket.rows.map((r) => <li><span><b>{r.name}</b>{r.note && <><br>{r.note}</>}</span><span>{r.price}</span></li>)}
+        </ul>
+        <p class="total"><span>Total</span><span>{ticket.total}</span></p>
+        <a class="btn" href={site.orderLink}>Start an Order</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="catering">
+    <div class="wrap">
+      <div class="band wide"><Image src={img('platter')} alt="A big round wooden tray of deli sandwiches cut in thirds, with a bowl of pickles and cherry tomatoes in the middle, on a sunny wood table beside a bowl of potato salad" widths={[768, 1280, 1920, 2048]} sizes="(max-width: 860px) calc(100vw - 40px), (max-width: 1440px) calc(100vw - 80px), 1360px" quality={80} style="--pos:50% 55%" /></div>
+      <div class="sec-hd cater-hd">
+        <h2>Catering for the Office, the Team, or the Family</h2>
+        <div>
+          <p>Trays, boxes, and bowls built from the same menu, ready to pick up or delivered within three miles. Order a day ahead.</p>
+          <div class="ctas"><a class="btn" href={site.cateringLink}>Ask About Catering</a></div>
+        </div>
+      </div>
+      <div class="slips">
+        {trays.map((t) => (
+          <div class="slip">
+            <p class="slip-hd">{t.serves}</p>
+            <h3>{t.name}</h3>
+            <p>{t.text}</p>
+            <p class="total"><span>Per tray</span><span>{t.price}</span></p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <h2 class="faq-title">Ordering Questions</h2>
+      <Faq items={faq} />
+    </div>
+  </section>
+
+  <Close title="Lunch Is Ten Minutes Away" text="Call it in now and it’ll be wrapped and waiting on the shelf by the door." secondary={{ label: 'See the Menu', href: '/menu/' }} />
+</Base>
+
+<style>
+  .ahead { align-items: center; }
+  .ahead .slip { width: 100%; max-width: 520px; justify-self: end; }
+  .cater-hd { margin-top: 72px; }
+  @media (max-width: 860px) {
+    .ahead .slip { justify-self: stretch; max-width: none; }
+    .cater-hd { margin-top: 48px; }
+  }
+</style>

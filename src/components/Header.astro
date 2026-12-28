@@ -1,0 +1,80 @@
+---
+import { site } from '../site.config';
+import { href, telLink } from '../lib/url';
+import { logoSize } from '../lib/brand';
+import Icon from './Icon.astro';
+import logo from '../assets/brand/logo.svg?url';
+
+const path = Astro.url.pathname;
+const current = (link: string) => (path === href(link) || (link !== '/' && path.startsWith(href(link))) ? 'page' : undefined);
+const w = (h: number) => Math.round((logoSize.width / logoSize.height) * h);
+
+// The hours strip works out "Open today until 7 PM" in the visitor's browser, in the shop's time zone, so the
+// page never goes stale. Until that runs (or with JavaScript off) it shows this line instead.
+const days = new Set(site.openingHours.flatMap((h) => h.dayOfWeek));
+const fallback = days.size === 7 ? 'Open seven days a week' : 'See our hours';
+const hoursData = JSON.stringify({ tz: site.timeZone, hours: site.openingHours });
+---
+<div class="strip">
+  <p><Icon name="clock" /><a href={href(site.variant === 'general' ? '/visit/' : '/locations/')} data-hours={hoursData}>{fallback}</a></p>
+  <a class="pick" href={href(site.pickup.href)}><Icon name="map-pin" />{site.pickup.label}</a>
+</div>
+<header class="hd">
+  <a class="logo" href={href('/')}><img src={logo} alt={site.name} width={w(26)} height="26"></a>
+  <nav class="nav" aria-label="Main">
+    {site.nav.map((n) => <a href={href(n.href)} aria-current={current(n.href)}>{n.label}</a>)}
+  </nav>
+  <a class="btn sm" href={href(site.cta.href)}>{site.cta.label}</a>
+  <button class="menu-btn" type="button" popovertarget="menu" aria-label="Open menu"><Icon name="list" /></button>
+</header>
+<div class="sheet" id="menu" popover>
+  <div class="sheet-top">
+    <a class="logo" href={href('/')}><img src={logo} alt={site.name} width={w(24)} height="24"></a>
+    <button class="sheet-close" type="button" popovertarget="menu" popovertargetaction="hide" aria-label="Close menu"><Icon name="x" /></button>
+  </div>
+  <nav class="sheet-nav" aria-label="Menu">
+    <a href={href('/')} aria-current={path === href('/') ? 'page' : undefined}>Home</a>
+    {site.nav.map((n) => <a href={href(n.href)} aria-current={current(n.href)}>{n.label}</a>)}
+  </nav>
+  <div class="sheet-end">
+    <a class="btn" href={href(site.cta.href)}>{site.cta.label}</a>
+    <p>{site.address.street}, {site.address.city}<br><a href={telLink(site.phone)}>{site.phone}</a></p>
+  </div>
+</div>
+<script>
+  const el = document.querySelector<HTMLElement>('[data-hours]');
+  if (el) {
+    type Spec = { dayOfWeek: string[]; opens: string; closes: string };
+    const { tz, hours } = JSON.parse(el.dataset.hours ?? '{}') as { tz: string; hours: Spec[] };
+    const week = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    const parts = Object.fromEntries(
+      new Intl.DateTimeFormat('en-US', { timeZone: tz, weekday: 'long', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' })
+        .formatToParts(new Date())
+        .map((p) => [p.type, p.value]),
+    );
+    const today = week.indexOf(parts.weekday);
+    const now = Number(parts.hour) * 60 + Number(parts.minute);
+    const mins = (t: string) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3, 5));
+    const nice = (t: string) => {
+      const h = Number(t.slice(0, 2));
+      const m = t.slice(3, 5);
+      const h12 = h % 12 || 12;
+      return `${h12}${m === '00' ? '' : `:${m}`} ${h < 12 || h === 24 ? 'AM' : 'PM'}`;
+    };
+    const on = (day: number) => hours.find((h) => h.dayOfWeek.includes(week[day]));
+    const t = on(today);
+    let line = '';
+    if (t && now >= mins(t.opens) && now < mins(t.closes)) line = `Open today until ${nice(t.closes)}`;
+    else if (t && now < mins(t.opens)) line = `Opens today at ${nice(t.opens)}`;
+    else {
+      for (let i = 1; i <= 7; i++) {
+        const next = on((today + i) % 7);
+        if (next) {
+          line = `Closed now, opens ${i === 1 ? 'tomorrow' : week[(today + i) % 7]} at ${nice(next.opens)}`;
+          break;
+        }
+      }
+    }
+    if (line && today >= 0) el.textContent = line;
+  }
+</script>

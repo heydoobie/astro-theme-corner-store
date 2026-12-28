@@ -1,0 +1,40 @@
+[
+  {
+    "id": "main-street",
+    "order": 0,
+    "name": "Main Street",
+    "street": "1214 Main Street",
+    "city": "Lindell",
+    "region": "MI",
+    "postalCode": "48600",
+    "phone": "(517) 555-0184",
+    "lat": 42.7361,
+    "lng": -84.5521,
+    "image": "main-street",
+    "imageAlt": "A green painted shop front with a coral scalloped awning over a glass door, tall lit windows lined with shelves, a potted fig tree, and a wooden bench on the sidewalk",
+    "note": "Our first shop, in a 1920s storefront at Main and Oak, with the pickup counter just inside the door and street parking out front.",
+    "hours": [
+      { "days": "Monday to Saturday", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "09:00", "closes": "21:00", "label": "9 AM to 9 PM" },
+      { "days": "Sunday", "dayOfWeek": ["Sunday"], "opens": "10:00", "closes": "18:00", "label": "10 AM to 6 PM" }
+    ]
+  },
+  {
+    "id": "elm-street",
+    "order": 1,
+    "name": "Elm Street",
+    "street": "306 Elm Street",
+    "city": "Lindell",
+    "region": "MI",
+    "postalCode": "48600",
+    "phone": "(517) 555-0193",
+    "lat": 42.7402,
+    "lng": -84.5467,
+    "image": "elm-street",
+    "imageAlt": "A small green shop front with an orange awning over the door on a tree-lined street of brick buildings, with two potted shrubs and a bench out front",
+    "note": "A smaller shop on a quiet block by the park, with the same full menu and its own lot around back.",
+    "hours": [
+      { "days": "Monday to Saturday", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "10:00", "closes": "20:00", "label": "10 AM to 8 PM" },
+      { "days": "Sunday", "dayOfWeek": ["Sunday"], "opens": "11:00", "closes": "17:00", "label": "11 AM to 5 PM" }
+    ]
+  }
+]

@@ -1,0 +1,129 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Close from '../../components/Close.astro';
+import HomeHero from '../../components/HomeHero.astro';
+import Faq from '../../components/Faq.astro';
+import { dispensarySite as site } from '../../site.config';
+import { href, formatDate, mapLink } from '../../lib/url';
+import { img } from '../../lib/images';
+import { categories, categoryHref } from '../../lib/menu';
+
+const deals = (await getCollection('deals')).sort((a, b) => a.data.order - b.data.order).slice(0, 3);
+const stores = (await getCollection('locations')).sort((a, b) => a.data.order - b.data.order);
+const posts = (await getCollection('learn', ({ data }) => !data.draft)).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()).slice(0, 3);
+const thirdSizes = '(max-width: 860px) calc(100vw - 40px), (max-width: 1440px) calc(33vw - 35px), 453px';
+const faq = [
+  { q: 'What do I need to bring?', a: 'A valid, unexpired government ID that shows you’re 21 or older. We check it at the door every time, at both shops.' },
+  { q: 'Can I order ahead?', a: 'Yes. Order on the menu, pick a shop and a pickup time, and pay when you collect. Most orders are ready in about fifteen minutes.' },
+  { q: 'Who makes what you sell?', a: 'Everything on our shelves comes from licensed Michigan growers and makers, tested by a state-licensed lab. Ask at the counter and we’ll tell you where any product comes from.' },
+  { q: 'How can I pay?', a: 'Cash and debit. Both shops have an ATM by the door.' },
+];
+---
+<Base title="Square Deal, Your Neighborhood Dispensary in Lindell" description={site.description}>
+  <HomeHero
+    title="Your Neighborhood Dispensary"
+    lede="Flower, edibles, and pre-rolls from licensed growers, picked by people who know them. Order ahead and pick up in minutes."
+    primary={site.cta}
+    secondary={{ label: 'Find a Store', href: '/locations/' }}
+    image={img('storefront')}
+    alt="A small brick corner shop with a green painted front, a clean orange awning, and warm light in the windows"
+  />
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-hd">
+        <h2>Shop by Category</h2>
+        <div>
+          <p>Browse what&rsquo;s on the shelves today at either shop, then order ahead for pickup.</p>
+          <p class="ctas" style="margin-top:18px"><a class="more" href={href('/shop/')}>See the Full Menu</a></p>
+        </div>
+      </div>
+      <div class="cats">
+        {categories.map((c) => (
+          <a class="cat" href={href(categoryHref(c.slug))}>
+            <div class="ph"><Image src={img(`cat-${c.slug}`)} alt={c.alt} widths={[360, 540, 800]} sizes={thirdSizes} quality={80} style="--pos:50% 60%" /></div>
+            <div class="cat-tx"><h3>{c.name}</h3><p>{c.line}</p></div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="dark band-sec">
+    <div class="wrap">
+      <div class="board-hd">
+        <h2>This Week&rsquo;s Deals</h2>
+        <div>
+          <p>A deal for every day of the week, at both shops. Deals can&rsquo;t be combined.</p>
+          <p class="ctas" style="margin-top:22px"><a class="more" href={href('/deals/')}>See All Deals</a></p>
+        </div>
+      </div>
+      <div class="slips">
+        {deals.map((d) => (
+          <div class="slip">
+            <p class="slip-hd">{d.data.day}</p>
+            <h3>{d.data.title}</h3>
+            <p>{d.data.details}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec after-band">
+    <div class="wrap">
+      <div class="sec-hd">
+        <h2>Two Shops in Lindell</h2>
+        <div>
+          <p>Both carry the full menu and take order-ahead pickup. Bring a valid ID that shows you&rsquo;re 21 or older.</p>
+          <p class="ctas" style="margin-top:18px"><a class="more" href={href('/locations/')}>Hours and Directions</a></p>
+        </div>
+      </div>
+      <div class="stores">
+        {stores.map((s) => (
+          <article class="store">
+            <h3>{s.data.name}</h3>
+            <address>{s.data.street}<br>{s.data.city}, {s.data.region} {s.data.postalCode}</address>
+            <dl class="hours">{s.data.hours.map((h) => <div><dt>{h.days}</dt><dd>{h.label}</dd></div>)}</dl>
+            <div class="ctas"><a class="btn" href={mapLink(s.data.lat, s.data.lng)} rel="noopener">Get Directions</a><a class="btn line" href={href(`/locations/#${s.id}`)}>About This Shop</a></div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {posts.length > 0 && (
+    <section class="sec">
+      <div class="wrap">
+        <div class="sec-hd">
+          <h2>New Here? Start With These</h2>
+          <div>
+            <p>Plain answers about visiting, ordering ahead, reading a label, and storing what you buy.</p>
+            <p class="ctas" style="margin-top:18px"><a class="more" href={href('/learn/')}>All Guides</a></p>
+          </div>
+        </div>
+        <div class="cards">
+          {posts.map((p) => (
+            <a class="card" href={href(`/learn/${p.id}/`)}>
+              <div class="ph"><Image src={p.data.cover} alt={p.data.coverAlt} widths={[400, 640, 900]} sizes={thirdSizes} quality={80} /></div>
+              <p class="meta"><time datetime={p.data.pubDate.toISOString()}>{formatDate(p.data.pubDate)}</time></p>
+              <h3>{p.data.title}</h3>
+              <p class="sum">{p.data.description}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="sec">
+    <div class="wrap">
+      <h2 class="faq-title">Good to Know</h2>
+      <Faq items={faq} />
+    </div>
+  </section>
+
+  <Close />
+</Base>

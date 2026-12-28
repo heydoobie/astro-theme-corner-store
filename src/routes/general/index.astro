@@ -1,0 +1,142 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Close from '../../components/Close.astro';
+import HomeHero from '../../components/HomeHero.astro';
+import { generalSite as site } from '../../site.config';
+import { href, formatDate, mapLink, telLink } from '../../lib/url';
+import { img } from '../../lib/images';
+
+const posts = (await getCollection('journal', ({ data }) => !data.draft)).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()).slice(0, 3);
+const board = (await getCollection('menu')).find((s) => s.data.board);
+const thirdSizes = '(max-width: 860px) calc(100vw - 40px), (max-width: 1440px) calc(33vw - 35px), 453px';
+const counters = [
+  { image: 'coffee', pos: '40% 60%', alt: 'A steel espresso machine on a wood-topped green counter by a sunny window, with a milk pitcher, a glass dome of croissants and muffins, and a stack of white cups', when: 'From 7 AM', title: 'The Coffee Counter', text: 'Michigan-roasted coffee brewed every half hour, espresso drinks, and pastries from the bakery down the street.', link: { label: 'Coffee and Bakery', href: '/menu/#coffee-and-tea' } },
+  { image: 'counter', pos: '45% 55%', alt: 'A long deli case full of sliced meats, cheeses, and salads under a wood counter, with a meat slicer at one end and shelves of jars on the green wall behind', when: 'All day', title: 'The Deli', text: 'Breakfast sandwiches until 11, then heroes, clubs, and melts made to order, with two soups a day from October to April.', link: { label: 'See the Sandwiches', href: '/menu/#sandwiches' } },
+  { image: 'produce', pos: '50% 60%', alt: 'Wooden crates of apples, oranges, lemons, and kale under a striped awning outside the shop, with a metal pail of sunflowers', when: 'Open to close', title: 'The Market', text: 'Milk, eggs, bread, and the things you run out of, plus good olive oil, pasta, local jam, and fruit by the door.', link: { label: 'About the Market', href: '/about/' } },
+];
+---
+<Base title="Square Deal, a Neighborhood Deli and Corner Market" description={site.description}>
+  <HomeHero
+    title="Your Neighborhood Deli and Corner Market"
+    lede="Coffee from 7, breakfast until 11, sandwiches made to order all day, and a few shelves of good groceries. Order ahead and it’s waiting by the door."
+    primary={site.cta}
+    secondary={{ label: 'See the Menu', href: '/menu/' }}
+    image={img('hero')}
+    alt="A brick corner building with a green painted shop front, striped awnings, open double doors, and a crate stand of fruit and greens on the sidewalk in morning sun"
+    pos="50% 70%"
+    posMobile="45% 75%"
+  />
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-hd">
+        <h2>Three Counters, One Corner</h2>
+        <p>Grab a coffee on the way to work, a sandwich at lunch, and a carton of eggs on the way home. Plenty of people do all three.</p>
+      </div>
+      <div class="counters">
+        {counters.map((c) => (
+          <div class="counter">
+            <div class="ph"><Image src={img(c.image)} alt={c.alt} widths={[400, 640, 900]} sizes={thirdSizes} quality={80} style={`--pos:${c.pos}`} /></div>
+            <p class="when">{c.when}</p>
+            <h3>{c.title}</h3>
+            <p class="sum">{c.text}</p>
+            <a class="more" href={href(c.link.href)}>{c.link.label}</a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {board && (
+    <section class="dark band-sec">
+      <div class="wrap">
+        <div class="board-hd">
+          <h2>On the Deli Board</h2>
+          <div>
+            <p>{board.data.note}</p>
+            <p class="ctas" style="margin-top:22px"><a class="more" href={href('/menu/')}>See the Full Menu</a></p>
+          </div>
+        </div>
+        <ul class="items">
+          {board.data.items.slice(0, 6).map((i) => (
+            <li class="item">
+              <div class="item-top"><h3>{i.name}</h3><span class="price">{i.price}</span></div>
+              {i.tag && <p class="item-tag"><span class="tag">{i.tag}</span></p>}
+              <p>{i.details}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <section class="sec after-band">
+    <div class="wrap order">
+      <div class="ph"><Image src={img('pickup')} alt="A folded brown paper bag, a sandwich wrapped in white paper, and a lidded coffee cup waiting on a sunny wood counter" widths={[480, 720, 960, 1300]} sizes="(max-width: 860px) calc(100vw - 40px), (max-width: 1440px) calc(53vw - 64px), 700px" quality={80} style="--pos:55% 55%" /></div>
+      <div>
+        <h2>Call It In, Pick It Up</h2>
+        <p class="sum lede" style="margin-top:20px;font-size:18px">Call it in or order online before you leave. It&rsquo;ll be wrapped, bagged, and waiting with your name on it.</p>
+        <ol class="steps">
+          <li><span class="n">01</span><div><b>Call or Order Online</b><span>Any time we&rsquo;re open. Most orders are ready in ten minutes.</span></div></li>
+          <li><span class="n">02</span><div><b>We Wrap It</b><span>Sandwiches in paper, soup in a sealed cup, coffee last so it&rsquo;s hot.</span></div></li>
+          <li><span class="n">03</span><div><b>Grab It by the Door</b><span>Your bag is on the pickup shelf, just inside on the left. Pay at the register or ahead online.</span></div></li>
+        </ol>
+        <div class="ctas" style="margin-top:32px"><a class="btn" href={site.orderLink}>Order Ahead</a><a class="btn line" href={href('/order/')}>Catering Trays</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="stats">
+        <div class="stat"><b>1961</b><span>The year the doors opened at Main and Fifth</span></div>
+        <div class="stat"><b>6 AM</b><span>When the bread arrives from the bakery down the street</span></div>
+        <div class="stat"><b>2</b><span>Soups made every morning, October to April</span></div>
+      </div>
+    </div>
+  </section>
+
+  {posts.length > 0 && (
+    <section class="sec">
+      <div class="wrap">
+        <div class="sec-hd">
+          <h2>From the Journal</h2>
+          <div>
+            <p>How we build the sandwiches, where the coffee comes from, and what&rsquo;s new on the shelves.</p>
+            <p class="ctas" style="margin-top:18px"><a class="more" href={href('/journal/')}>All Journal Posts</a></p>
+          </div>
+        </div>
+        <div class="cards">
+          {posts.map((p) => (
+            <a class="card" href={href(`/journal/${p.id}/`)}>
+              <div class="ph"><Image src={p.data.cover} alt={p.data.coverAlt} widths={[400, 640, 900]} sizes={thirdSizes} quality={80} /></div>
+              <p class="meta"><time datetime={p.data.pubDate.toISOString()}>{formatDate(p.data.pubDate)}</time></p>
+              <h3>{p.data.title}</h3>
+              <p class="sum">{p.data.description}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="sec">
+    <div class="wrap find">
+      <div>
+        <h2>Find Us at Main and Fifth</h2>
+        <p class="addr-big">{site.address.street}<br>{site.address.city}, {site.address.region} {site.address.postalCode}</p>
+        <p class="corner">{site.corner}, with street parking out front and a bike rack by the door.</p>
+        <div class="ctas"><a class="btn" href={mapLink(site.geo.lat, site.geo.lng)} rel="noopener">Get Directions</a><a class="btn line" href={telLink(site.phone)}>{site.phone}</a></div>
+      </div>
+      <div class="store">
+        <h3>Hours</h3>
+        <dl class="hours">{site.hours.map((h) => <div><dt>{h.days}</dt><dd>{h.hours}</dd></div>)}</dl>
+        <div class="ctas"><a class="more" href={href('/visit/')}>Parking and Pickup</a></div>
+      </div>
+    </div>
+  </section>
+
+  <Close />
+</Base>
